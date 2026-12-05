@@ -1,3 +1,5 @@
+
+
 name: Build HTML5
 
 on:
@@ -24,9 +26,9 @@ jobs:
         run: |
           mkdir -p ~/haxelib
           haxelib setup ~/haxelib
-          haxelib --global git haxelib https://github.com
-          haxelib --global git hmm https://github.com
-          haxelib --global run hmm setup
+          haxelib git haxelib https://github.com
+          haxelib git hmm https://github.com
+          haxelib run hmm setup
 
       - name: Install project dependencies
         run: hmm install
