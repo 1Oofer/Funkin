@@ -24,10 +24,11 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y g++
+          sudo apt-get install -y g++ jq
 
-      - name: Install hmm & project dependencies
+      - name: Install hmm & project dependencies (skip hxcpp)
         run: |
+          jq '.dependencies |= map(select(.name != "hxcpp"))' hmm.json > hmm.tmp && mv hmm.tmp hmm.json
           haxelib dev hmm hmm-repo
           haxelib run hmm setup --always
           hmm install
@@ -45,4 +46,3 @@ jobs:
             export/release/html5/bin
             build/release/html5/bin
           if-no-files-found: error
-
