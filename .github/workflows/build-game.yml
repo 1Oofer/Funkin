@@ -1,3 +1,6 @@
+
+
+
 name: Build HTML5
 
 on:
@@ -24,7 +27,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y g++ jq
+          sudo apt-get install -y g++ jq libwayland-dev wayland-protocols libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev libasound2-dev libpulse-dev
 
       - name: Install hmm & project dependencies (skip hxcpp)
         run: |
@@ -32,6 +35,7 @@ jobs:
           haxelib dev hmm hmm-repo
           haxelib run hmm setup --always
           hmm install
+          haxelib install hxcpp --always
 
       - name: Rebuild Lime Linux ndll & Build HTML5
         run: |
@@ -46,3 +50,4 @@ jobs:
             export/release/html5/bin
             build/release/html5/bin
           if-no-files-found: error
+
