@@ -1,7 +1,9 @@
 name: Build HTML5
 
+
 on:
   workflow_dispatch:
+
 
 jobs:
   build-html5:
@@ -10,32 +12,39 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+
       - name: Setup Haxe & Neko
         uses: krdlab/setup-haxe@v2
         with:
           haxe-version: 4.3.6
+
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y neko g++
 
+
       - name: Install FunkinCrew haxelib & hmm
         run: |
           mkdir -p ~/haxelib
           haxelib setup ~/haxelib
           haxelib --global update haxelib --always
+          haxelib fixrepo --global
           haxelib --global git haxelib https://github.com --always
           haxelib --global git hmm https://github.com --always
           haxelib --global run hmm setup --always
 
+
       - name: Install project dependencies
         run: hmm install
+
 
       - name: Rebuild Lime Linux ndll & Build HTML5
         run: |
           haxelib run lime rebuild linux -64 -release
           haxelib run lime build html5 -release
+
 
       - name: Upload HTML5 Artifact
         uses: actions/upload-artifact@v4
