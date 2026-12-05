@@ -1,9 +1,7 @@
 name: Build HTML5
 
-
 on:
   workflow_dispatch:
-
 
 jobs:
   build-html5:
@@ -12,34 +10,35 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-
       - name: Setup FunkinCrew Haxe Environment
         uses: FunkinCrew/ci-haxe@v3
         with:
           haxe-version: 4.3.7
 
+      - name: Checkout FunkinCrew hmm
+        uses: actions/checkout@v4
+        with:
+          repository: FunkinCrew/hmm
+          path: hmm-repo
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y g++
 
-
       - name: Install hmm & project dependencies
         run: |
-          HOST="https://github"
-          REPO="$https://host.com"
-          git clone "$REPO" ~/haxelib/hmm/git
+          mkdir -p ~/haxelib/hmm
+          cp -r hmm-repo ~/haxelib/hmm/git
+          rm -rf hmm-repo
           echo "git" > ~/haxelib/hmm/.current
           haxelib run hmm setup --always
           hmm install
-
 
       - name: Rebuild Lime Linux ndll & Build HTML5
         run: |
           haxelib run lime rebuild linux -64 -release
           haxelib run lime build html5 -release
-
 
       - name: Upload HTML5 Artifact
         uses: actions/upload-artifact@v4
@@ -49,3 +48,4 @@ jobs:
             export/release/html5/bin
             build/release/html5/bin
           if-no-files-found: error
+
