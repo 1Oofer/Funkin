@@ -13,31 +13,24 @@ jobs:
         uses: actions/checkout@v4
 
 
-      - name: Setup Haxe & Neko
-        uses: krdlab/setup-haxe@v2
+      - name: Setup FunkinCrew Haxe Environment
+        uses: FunkinCrew/ci-haxe@v3
         with:
-          haxe-version: 4.3.6
+          haxe-version: 4.3.7
 
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y neko g++
+          sudo apt-get install -y g++
 
 
-      - name: Install FunkinCrew haxelib & hmm
+      - name: Install hmm & project dependencies
         run: |
-          mkdir -p ~/haxelib
-          haxelib setup ~/haxelib
-          haxelib --global update haxelib --always
-          haxelib fixrepo --global
-          haxelib --global git haxelib https://github.com --always
-          haxelib --global git hmm https://github.com --always
-          haxelib --global run hmm setup --always
-
-
-      - name: Install project dependencies
-        run: hmm install
+          git clone https://github.com ~/haxelib/hmm/git
+          echo "git" > ~/haxelib/hmm/.current
+          haxelib run hmm setup --always
+          hmm install
 
 
       - name: Rebuild Lime Linux ndll & Build HTML5
