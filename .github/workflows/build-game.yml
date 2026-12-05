@@ -28,10 +28,7 @@ jobs:
 
       - name: Install hmm & project dependencies
         run: |
-          mkdir -p ~/haxelib/hmm
-          cp -r hmm-repo ~/haxelib/hmm/git
-          rm -rf hmm-repo
-          echo "git" > ~/haxelib/hmm/.current
+          haxelib dev hmm hmm-repo
           haxelib run hmm setup --always
           hmm install
 
