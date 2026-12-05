@@ -27,7 +27,9 @@ jobs:
 
       - name: Install hmm & project dependencies
         run: |
-          git clone https://github.com ~/haxelib/hmm/git
+          HOST="https://github"
+          REPO="$https://host.com"
+          git clone "$REPO" ~/haxelib/hmm/git
           echo "git" > ~/haxelib/hmm/.current
           haxelib run hmm setup --always
           hmm install
