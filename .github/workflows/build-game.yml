@@ -10,15 +10,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Haxe
+      - name: Setup Haxe & Neko
         uses: krdlab/setup-haxe@v2
         with:
           haxe-version: 4.3.6
 
-      - name: Setup Neko
-        uses: krdlab/setup-neko@v1
-        with:
-          neko-version: 2.3.0
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y neko g++
 
       - name: Install FunkinCrew haxelib & hmm
         run: |
@@ -31,8 +31,10 @@ jobs:
       - name: Install project dependencies
         run: hmm install
 
-      - name: Build HTML5
-        run: haxelib run lime build html5 -release
+      - name: Rebuild Lime Linux ndll & Build HTML5
+        run: |
+          haxelib run lime rebuild linux -64 -release
+          haxelib run lime build html5 -release
 
       - name: Upload HTML5 Artifact
         uses: actions/upload-artifact@v4
@@ -42,3 +44,4 @@ jobs:
             export/release/html5/bin
             build/release/html5/bin
           if-no-files-found: error
+
