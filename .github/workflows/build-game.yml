@@ -1,5 +1,3 @@
-
-
 name: Build HTML5
 
 on:
@@ -26,9 +24,10 @@ jobs:
         run: |
           mkdir -p ~/haxelib
           haxelib setup ~/haxelib
-          haxelib git haxelib https://github.com
-          haxelib git hmm https://github.com
-          haxelib run hmm setup
+          haxelib --global update haxelib --always
+          haxelib --global git haxelib https://github.com --always
+          haxelib --global git hmm https://github.com --always
+          haxelib --global run hmm setup --always
 
       - name: Install project dependencies
         run: hmm install
@@ -46,4 +45,3 @@ jobs:
             export/release/html5/bin
             build/release/html5/bin
           if-no-files-found: error
-
